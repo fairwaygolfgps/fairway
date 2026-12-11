@@ -1,4 +1,283 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fairway</title>
-<style>body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:680px;margin:40px auto;padding:0 20px}a{color:#1a7f37}@media(prefers-color-scheme:dark){body{background:#000;color:#f5f5f7}a{color:#4ac26b}}</style></head>
-<body><h1>Fairway</h1><p>Free golf GPS for iPhone and Apple Watch.</p><p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairway: Golf GPS for iPhone and Apple Watch</title>
+<meta name="description" content="Free golf GPS for iPhone and Apple Watch. Distances to the green, green slope maps, shot tracking and an easy scorecard. No ads, no accounts, no tracking.">
+<meta name="apple-itunes-app" content="app-id=6843801647">
+<meta property="og:title" content="Fairway: Golf GPS">
+<meta property="og:description" content="Free golf GPS for iPhone and Apple Watch. No ads, no accounts, no tracking.">
+<meta property="og:image" content="https://fairwaygolfgps.github.io/fairway/img/icon.png">
+<meta property="og:url" content="https://fairwaygolfgps.github.io/fairway/">
+<meta name="theme-color" content="#1f8a3c">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--green) 22%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--green-soft), var(--bg) 85%);
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+    padding-top: 64px; padding-bottom: 64px;
+  }
+  .hero .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.15); margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 16px; }
+  .hero h1 span { color: var(--green); }
+  .hero p.tag { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 30em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+  .badges li {
+    font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+    background: var(--bg); border: 1px solid var(--line);
+  }
+  .badges li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+  .devices { position: relative; justify-self: center; width: min(320px, 80vw); }
+  .phone {
+    border-radius: 44px; padding: 10px; background: #111;
+    box-shadow: 0 30px 60px rgba(0,0,0,.25), inset 0 0 0 2px #333;
+  }
+  .phone img { border-radius: 35px; width: 100%; height: auto; }
+  .watch {
+    position: absolute; right: -54px; bottom: 36px; width: 46%;
+    border-radius: 40px; padding: 9px; background: #111;
+    box-shadow: 0 20px 40px rgba(0,0,0,.3), inset 0 0 0 2px #333;
+  }
+  .watch img { border-radius: 31px; width: 100%; height: auto; }
+
+  /* Sections */
+  section.block { padding: 72px 0 0; }
+  .eyebrow { color: var(--green); font-weight: 600; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 8px; }
+  h2.big { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 14px; }
+  .sub { color: var(--muted); font-size: 19px; max-width: 36em; margin: 0; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .feature { background: var(--card); border-radius: 20px; padding: 24px; }
+  .feature .ico {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--green); color: #fff; font-size: 22px; margin-bottom: 14px;
+  }
+  .feature h3 { margin: 0 0 6px; font-size: 19px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .split ul { padding: 0; list-style: none; margin: 22px 0 0; }
+  .split li { padding: 10px 0 10px 30px; position: relative; border-top: 1px solid var(--line); }
+  .split li:first-child { border-top: 0; }
+  .split li::before {
+    content: ""; position: absolute; left: 4px; top: 18px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--green);
+  }
+  .watches { display: flex; gap: 14px; justify-content: center; }
+  .watches figure { margin: 0; flex: 1; max-width: 190px; }
+  .watches .face {
+    border-radius: 36px; padding: 8px; background: #111;
+    box-shadow: 0 14px 30px rgba(0,0,0,.2), inset 0 0 0 2px #333;
+  }
+  .watches .face img { border-radius: 28px; width: 100%; height: auto; }
+  .watches figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .watches figure:nth-child(2) { transform: translateY(-24px); }
+
+  .shots {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr);
+    gap: 20px; overflow-x: auto; padding: 8px 4px 20px; margin-top: 32px;
+    scroll-snap-type: x mandatory;
+  }
+  .shots figure { margin: 0; scroll-snap-align: start; }
+  .shots img {
+    border-radius: 26px; width: 100%; height: auto; border: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  }
+  .shots figcaption { text-align: center; font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+  .promise {
+    margin-top: 72px; border-radius: 28px; padding: 48px;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
+  }
+  .promise h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+  .promise p { margin: 0; opacity: .92; font-size: 18px; }
+  .promise ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .promise li { background: rgba(255,255,255,.14); border-radius: 14px; padding: 12px 16px; font-weight: 500; }
+  .promise li::before { content: "✓  "; font-weight: 700; }
+
+  .cta { text-align: center; padding: 80px 0 0; }
+  .cta img { width: 80px; height: 80px; border-radius: 18px; margin: 0 auto 18px; }
+  .cta p { color: var(--muted); max-width: 32em; margin: 0 auto 26px; }
+  .fine { color: var(--muted); font-size: 13px; text-align: center; max-width: 46em; margin: 40px auto 0; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .split, .promise { grid-template-columns: 1fr; }
+    .hero .wrap { padding-top: 40px; text-align: center; }
+    .hero .icon { margin-left: auto; margin-right: auto; }
+    .hero p.tag { margin-left: auto; margin-right: auto; }
+    .badges { justify-content: center; }
+    .devices { margin-top: 10px; }
+    .watch { right: -30px; }
+    .features { grid-template-columns: 1fr; }
+    .split .watches { order: 2; }
+    .promise { padding: 32px 24px; }
+  }
+  @media (max-width: 520px) {
+    .site-header nav a.hide-sm { display: none; }
+    .devices { width: 68vw; }
+    .watch { right: -18px; width: 44%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Fairway</a>
+    <nav>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#watch">Apple Watch</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <img class="icon" src="img/icon.png" alt="Fairway app icon" width="96" height="96">
+        <h1>Golf GPS that's <span>actually free.</span></h1>
+        <p class="tag">Distances to the green, slope maps, shot tracking and a simple scorecard, on iPhone and Apple Watch. Made by a family that loves the game.</p>
+        <a class="store-badge" href="https://apps.apple.com/app/id6843801647">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/app-store-badge-white.svg">
+            <img src="img/app-store-badge-black.svg" alt="Download on the App Store" width="162" height="54">
+          </picture>
+        </a>
+        <ul class="badges">
+          <li>Free</li><li>No ads</li><li>No account</li><li>No tracking</li>
+        </ul>
+      </div>
+      <div class="devices">
+        <div class="phone"><img src="img/1-hole-map.jpg" alt="Hole map on iPhone with distances to the green" width="720" height="1565"></div>
+        <div class="watch"><img src="img/watch-1-distances-satellite.jpg" alt="Distances on Apple Watch over a satellite map" width="416" height="496"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="features">
+      <p class="eyebrow">Everything you need on the course</p>
+      <h2 class="big">Know the number. Hit the shot.</h2>
+      <p class="sub">Fairway shows exactly how far you have, where the trouble is, and how the green breaks, without a subscription.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⛳</div>
+          <h3>Distances that follow you</h3>
+          <p>Front, middle and back of the green from where you stand. Drag the target anywhere to see carry and what's left.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>Green slope maps</h3>
+          <p>Step onto the green and see colours from low to high, contour lines and arrows that show which way putts break (US courses).</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">↗</div>
+          <h3>Automatic shot tracking</h3>
+          <p>Apple Watch detects your swings and asks which club you used. Every round is saved with your shots on the map.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">✎</div>
+          <h3>Easy scorecard</h3>
+          <p>Strokes, putts, penalties and fairways or greens hit. Walk off the green and Fairway moves you to the next hole.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⌖</div>
+          <h3>16,000+ courses</h3>
+          <p>Search by name or near you and download in seconds. Saved courses tell you when better map data is available.</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">✓</div>
+          <h3>Private by design</h3>
+          <p>Your location, swings and rounds stay on your iPhone and Apple Watch. No sign-up, no ads, no tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block split" id="watch">
+      <div>
+        <p class="eyebrow">Made for Apple Watch</p>
+        <h2 class="big">Leave your phone in the bag.</h2>
+        <p class="sub">The whole round fits on your wrist, and works even with a weak signal.</p>
+        <ul>
+          <li>The hole map runs from your position to the green; turn the Digital Crown to zoom.</li>
+          <li>Satellite pictures are saved ahead of time, so the map works far from a cell tower.</li>
+          <li>Slope maps appear automatically when you reach the green.</li>
+          <li>Chip detection turns on near the green; putts and penalties are a tap away.</li>
+          <li>Rounds are saved to Apple Health as golf workouts.</li>
+        </ul>
+      </div>
+      <div class="watches">
+        <figure><div class="face"><img src="img/watch-2-distances-map.jpg" alt="Hole map on Apple Watch" width="416" height="496" loading="lazy"></div><figcaption>Hole map</figcaption></figure>
+        <figure><div class="face"><img src="img/watch-3-green-slope.jpg" alt="Green slope map on Apple Watch" width="416" height="496" loading="lazy"></div><figcaption>Green slope</figcaption></figure>
+        <figure><div class="face"><img src="img/watch-1-distances-satellite.jpg" alt="Satellite view on Apple Watch" width="416" height="496" loading="lazy"></div><figcaption>Satellite</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow">On iPhone</p>
+      <h2 class="big">A big, clear map of every hole.</h2>
+      <div class="shots">
+        <figure><img src="img/1-hole-map.jpg" alt="Hole map with distances" width="720" height="1565" loading="lazy"><figcaption>Hole map and distances</figcaption></figure>
+        <figure><img src="img/2-club-picker.jpg" alt="Choosing a club for a shot" width="720" height="1565" loading="lazy"><figcaption>Shots and clubs</figcaption></figure>
+        <figure><img src="img/3-scorecard.jpg" alt="Scorecard" width="720" height="1565" loading="lazy"><figcaption>Scorecard</figcaption></figure>
+        <figure><img src="img/4-import-courses.jpg" alt="Finding courses nearby" width="720" height="1565" loading="lazy"><figcaption>Find your course</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div>
+        <h2>Free. Really.</h2>
+        <p>Fairway started as a project for our family's rounds. Every feature is free, with nothing to unlock. If it saves you a stroke or two, you can leave an optional tip in the app.</p>
+      </div>
+      <ul>
+        <li>No subscription</li>
+        <li>No ads</li>
+        <li>No account or sign-up</li>
+        <li>No data collected</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <img src="img/icon.png" alt="" width="80" height="80" loading="lazy">
+      <h2 class="big">Take Fairway to your next round.</h2>
+      <p>For iPhone and Apple Watch.</p>
+      <a class="store-badge" href="https://apps.apple.com/app/id6843801647">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/app-store-badge-white.svg">
+            <img src="img/app-store-badge-black.svg" alt="Download on the App Store" width="162" height="54">
+          </picture>
+        </a>
+      <p class="fine">Distances and slopes are estimates. Slope information isn't allowed in competition under the Rules of Golf; turn it off on Apple Watch for those rounds. Course data © OpenStreetMap contributors. Green elevation: USGS 3DEP. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Fairway</span>
+    <nav>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:fairwaygolfgps@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
